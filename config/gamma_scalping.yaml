@@ -1,0 +1,20 @@
+strategy: gamma_scalping
+params:
+  contracts_per_trade: 1
+  max_concurrent_positions: 1
+  rebalance_interval_minutes: 15
+  entry_window_start: "09:45"
+  entry_window_end: "10:30"
+  profit_target_pct: 0.75    # high target since we're long premium
+  stop_loss_multiple: 0.5
+  time_exit_minutes_before_close: 15
+  enter_once_per_session: true
+
+backtest:
+  initial_capital: 100000
+  force_close_at_session_end: true
+
+execution:
+  slippage_pct_of_spread: 0.5
+  commission_per_contract: 0.65
+  regulatory_fee_per_contract: 0.04

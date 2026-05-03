@@ -1,0 +1,22 @@
+strategy: orb_overlay
+params:
+  contracts_per_trade: 1
+  max_concurrent_positions: 1
+  range_minutes: 15
+  breakout_buffer_pct: 0.0005
+  target_delta: 0.30
+  entry_window_start: "09:45"
+  entry_window_end: "12:00"
+  profit_target_pct: 1.00     # double the debit
+  stop_loss_multiple: 0.5
+  time_exit_minutes_before_close: 15
+  enter_once_per_session: true
+
+backtest:
+  initial_capital: 100000
+  force_close_at_session_end: true
+
+execution:
+  slippage_pct_of_spread: 0.5
+  commission_per_contract: 0.65
+  regulatory_fee_per_contract: 0.04
